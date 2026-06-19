@@ -1,0 +1,9 @@
+venv/
+
+__pycache__/
+*.pyc
+
+data/storage/faiss_index.bin
+data/storage/chunks.pkl
+
+.env

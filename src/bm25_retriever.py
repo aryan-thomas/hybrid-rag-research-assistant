@@ -1,0 +1,33 @@
+from rank_bm25 import BM25Okapi
+def create_bm25_index(chunks):
+
+    tokenized_chunks = []
+
+    for chunk in chunks:
+
+        tokens = chunk["chunk_text"].lower().split()
+
+        tokenized_chunks.append(tokens)
+
+    bm25 = BM25Okapi(tokenized_chunks)
+
+    return bm25
+def bm25_search(
+        query,
+        bm25,
+        chunks,
+        k=5):
+
+    tokenized_query = query.lower().split()
+
+    scores = bm25.get_scores(
+        tokenized_query
+    )
+
+    ranked_indices = sorted(
+        range(len(scores)),
+        key=lambda i: scores[i],
+        reverse=True
+    )
+
+    return ranked_indices[:k]
